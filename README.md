@@ -14,7 +14,8 @@ Al lado hay un botón ☀️/🌙 para alternar entre **tema oscuro** (default) 
 
 ```
 Estadisticas-Padel/
-├── index.html                # Dashboard (KPIs + gráficos + filtros + tabs)
+├── index.html                # Vista clásica: KPIs + gráficos + filtros + tabs + tabla
+├── interactivo.html          # Vista interactiva: canchas en 3D, línea de tiempo, búsqueda y filtros cruzados
 ├── css/
 │   ├── styles.css            # Estilos base
 │   ├── admin.css             # Estilos del switch de entorno y modo admin
@@ -52,6 +53,10 @@ Estadisticas-Padel/
 
 - Botón flotante para **compartir estadísticas por WhatsApp** con imagen PNG generada en el navegador (siempre en tema oscuro).
 - Botón ☀️/🌙 en la barra superior para cambiar entre tema oscuro y claro.
+
+## ✨ Vista interactiva
+
+Botón **✨ Vista interactiva** arriba a la derecha en `index.html` → abre `interactivo.html`; desde ahí, **📊 Vista clásica** vuelve al dashboard original. Comparten login, entorno (Local/Producción) y fuente de datos (`js/env.js`), así que no hay que volver a iniciar sesión. La vista clásica no cambió.
 
 ## 🖥️ Modo Local (default)
 
