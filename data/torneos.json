@@ -350,5 +350,37 @@
     "semifinal": null,
     "final": null,
     "puesto": null
+  },
+  {
+    "id": 23,
+    "fecha": "2026-11-27",
+    "mes": 11,
+    "anio": 2026,
+    "dia": "Viernes",
+    "organizador": "COMPLEJO PM",
+    "companiero": "Rodrigo Sunsundegui",
+    "categoria": "+10",
+    "zona": false,
+    "octavos": null,
+    "cuartos": null,
+    "semifinal": null,
+    "final": null,
+    "puesto": null
+  },
+  {
+    "id": 24,
+    "fecha": "2026-12-05",
+    "mes": 12,
+    "anio": 2026,
+    "dia": "Sábado",
+    "organizador": "CIRCUITO PM",
+    "companiero": "German Villalba",
+    "categoria": "6ta",
+    "zona": null,
+    "octavos": null,
+    "cuartos": true,
+    "semifinal": false,
+    "final": null,
+    "puesto": null
   }
 ]

@@ -3706,5 +3706,101 @@
     "rivales": "Bautista Gonzalez - Jeronimo Dorado",
     "resultado": "PP",
     "dia": "Domingo"
+  },
+  {
+    "id": 310,
+    "fecha": "2026-11-26",
+    "mes": 11,
+    "anio": 2026,
+    "cancha": "EL CLASICO 2",
+    "formato": "TORNEO",
+    "companiero": "German Villalba",
+    "rivales": "Jose Lacarra - Nacho Lacarra",
+    "resultado": "PG",
+    "dia": "Jueves"
+  },
+  {
+    "id": 311,
+    "fecha": "2026-11-27",
+    "mes": 11,
+    "anio": 2026,
+    "cancha": "COMPLEJO PM",
+    "formato": "TORNEO",
+    "companiero": "Rodrigo Sunsundegui",
+    "rivales": "Gaspar Acuña - Guido Prougenes",
+    "resultado": "PP",
+    "dia": "Viernes"
+  },
+  {
+    "id": 312,
+    "fecha": "2026-11-27",
+    "mes": 11,
+    "anio": 2026,
+    "cancha": "COMPLEJO PM",
+    "formato": "TORNEO",
+    "companiero": "Rodrigo Sunsundegui",
+    "rivales": "Fabri Farias - Zurdo Gonzalez",
+    "resultado": "PP",
+    "dia": "Viernes"
+  },
+  {
+    "id": 313,
+    "fecha": "2026-12-01",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "EL CLASICO 2",
+    "formato": "TURNO",
+    "companiero": "German Villalba",
+    "rivales": "Cesar Melotta - Franco Olego",
+    "resultado": "PG",
+    "dia": "Martes"
+  },
+  {
+    "id": 314,
+    "fecha": "2026-12-03",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "EL CLASICO 2",
+    "formato": "TURNO",
+    "companiero": "Martin Mazza",
+    "rivales": "Agustin Sanchez - Ivan Barberis",
+    "resultado": "PP",
+    "dia": "Jueves"
+  },
+  {
+    "id": 315,
+    "fecha": "2026-12-05",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "EL CLASICO",
+    "formato": "TORNEO",
+    "companiero": "German Villalba",
+    "rivales": "Beto Quaglini - Sergio Gutierrez",
+    "resultado": "PG",
+    "dia": "Sábado"
+  },
+  {
+    "id": 316,
+    "fecha": "2026-12-06",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "EL CLASICO",
+    "formato": "TORNEO",
+    "companiero": "German Villalba",
+    "rivales": "Gallo Capridi - Yamil Carro",
+    "resultado": "PP",
+    "dia": "Domingo"
+  },
+  {
+    "id": 317,
+    "fecha": "2026-12-08",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "EL CLASICO 2",
+    "formato": "TURNO",
+    "companiero": "Martin Mazza",
+    "rivales": "Cesar Melotta - Franco Olego",
+    "resultado": "PG",
+    "dia": "Martes"
   }
 ]
