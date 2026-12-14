@@ -127,7 +127,7 @@
     "cancha": "NODO",
     "formato": "TURNO",
     "companiero": "Lucho Vitali",
-    "rivales": "Benja Lafuente - Lauri Lafuente",
+    "rivales": "Benja Ricci - Lauri Lafuente",
     "resultado": "PP",
     "dia": "Jueves"
   },
@@ -175,7 +175,7 @@
     "cancha": "NODO",
     "formato": "TORNEO",
     "companiero": "Lucho Vitali",
-    "rivales": "Lima - Guerrero",
+    "rivales": "Lima - Petito Guerrero",
     "resultado": "PG",
     "dia": "Domingo"
   },
@@ -187,7 +187,7 @@
     "cancha": "NODO",
     "formato": "TORNEO",
     "companiero": "Lucho Vitali",
-    "rivales": "Melaragna - Musante",
+    "rivales": "Melaragna - Franco Musante",
     "resultado": "PP",
     "dia": "Domingo"
   },
@@ -3259,7 +3259,7 @@
     "cancha": "DOBLE FALTA",
     "formato": "TORNEO",
     "companiero": "Florencia Caletrio",
-    "rivales": "Fabri Farias - Leilen Fleitas",
+    "rivales": "Fabri Farias - Leilen Fleita",
     "resultado": "PG",
     "dia": "Domingo"
   },
@@ -3487,7 +3487,7 @@
     "cancha": "NODO",
     "formato": "TORNEO",
     "companiero": "Florencia Caletrio",
-    "rivales": "Jonathan Carro - Leilen Fleitas",
+    "rivales": "Jonathan Carro - Leilen Fleita",
     "resultado": "PG",
     "dia": "Viernes"
   },
