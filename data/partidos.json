@@ -127,7 +127,7 @@
     "cancha": "NODO",
     "formato": "TURNO",
     "companiero": "Lucho Vitali",
-    "rivales": "Benja Ricci - Lauri Lafuente",
+    "rivales": "Benja Lafuente - Lauri Lafuente",
     "resultado": "PP",
     "dia": "Jueves"
   },
@@ -175,7 +175,7 @@
     "cancha": "NODO",
     "formato": "TORNEO",
     "companiero": "Lucho Vitali",
-    "rivales": "Lima - Petito Guerrero",
+    "rivales": "Lima - Guerrero",
     "resultado": "PG",
     "dia": "Domingo"
   },
@@ -187,7 +187,7 @@
     "cancha": "NODO",
     "formato": "TORNEO",
     "companiero": "Lucho Vitali",
-    "rivales": "Melaragna - Franco Musante",
+    "rivales": "Melaragna - Musante",
     "resultado": "PP",
     "dia": "Domingo"
   },
@@ -3259,7 +3259,7 @@
     "cancha": "DOBLE FALTA",
     "formato": "TORNEO",
     "companiero": "Florencia Caletrio",
-    "rivales": "Fabri Farias - Leilen Fleita",
+    "rivales": "Fabri Farias - Leilen Fleitas",
     "resultado": "PG",
     "dia": "Domingo"
   },
@@ -3487,7 +3487,7 @@
     "cancha": "NODO",
     "formato": "TORNEO",
     "companiero": "Florencia Caletrio",
-    "rivales": "Jonathan Carro - Leilen Fleita",
+    "rivales": "Jonathan Carro - Leilen Fleitas",
     "resultado": "PG",
     "dia": "Viernes"
   },
@@ -3571,7 +3571,7 @@
     "cancha": "NODO",
     "formato": "TORNEO",
     "companiero": "Grego Massot",
-    "rivales": "Maxi Musante - Mauricio Damico",
+    "rivales": "Mauricio Damico - Maxi Musante",
     "resultado": "PP",
     "dia": "Domingo"
   },
@@ -3713,7 +3713,7 @@
     "mes": 11,
     "anio": 2026,
     "cancha": "EL CLASICO 2",
-    "formato": "TORNEO",
+    "formato": "TURNO",
     "companiero": "German Villalba",
     "rivales": "Jose Lacarra - Nacho Lacarra",
     "resultado": "PG",
@@ -3802,5 +3802,53 @@
     "rivales": "Cesar Melotta - Franco Olego",
     "resultado": "PG",
     "dia": "Martes"
+  },
+  {
+    "id": 318,
+    "fecha": "2026-12-11",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "NODO",
+    "formato": "TORNEO",
+    "companiero": "German Villalba",
+    "rivales": "Guyo Dibucci - Maxi Dangelo",
+    "resultado": "PG",
+    "dia": "Viernes"
+  },
+  {
+    "id": 319,
+    "fecha": "2026-12-11",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "NODO",
+    "formato": "TORNEO",
+    "companiero": "German Villalba",
+    "rivales": "Damian Fernandez - Marcos Henry",
+    "resultado": "PG",
+    "dia": "Viernes"
+  },
+  {
+    "id": 320,
+    "fecha": "2026-12-13",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "NODO",
+    "formato": "TORNEO",
+    "companiero": "German Villalba",
+    "rivales": "Bruno Strappa - Nicolas Viscarra",
+    "resultado": "PG",
+    "dia": "Domingo"
+  },
+  {
+    "id": 321,
+    "fecha": "2026-12-13",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "NODO",
+    "formato": "TORNEO",
+    "companiero": "German Villalba",
+    "rivales": "Fausto Roma - Maximo Giolito",
+    "resultado": "PP",
+    "dia": "Domingo"
   }
 ]
