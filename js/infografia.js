@@ -676,7 +676,6 @@
         let fill = "#2d3646", color = "#6b7686", stroke = null;
         if (v === true) { fill = C.win; color = C.winD; }
         if (v === false) { fill = C.loss; color = C.lossD; }
-        if (et === "final" && v === true) { fill = C.gold; color = "#1a1300"; }
         if (v === null || v === undefined) { fill = "transparent"; stroke = "#2d3646"; }
         rr(ctx, px, py, pw, ph, 8);
         if (fill !== "transparent") { ctx.fillStyle = fill; ctx.fill(); }
