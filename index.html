@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/styles.css?v=2">
   <link rel="stylesheet" href="css/admin.css?v=2">
   <link rel="stylesheet" href="css/theme.css?v=3">
+  <link rel="stylesheet" href="css/infografia.css?v=1">
   <script src="js/theme.js?v=2"></script>
 </head>
 
@@ -68,6 +69,7 @@
     <nav class="tabs" role="tablist" aria-label="Secciones">
       <button class="tab active" data-tab="partidos" role="tab" aria-selected="true">🎾 Partidos</button>
       <button class="tab" data-tab="torneos" role="tab" aria-selected="false">🏆 Torneos</button>
+      <button class="tab" data-tab="infografia" role="tab" aria-selected="false">🖼️ Infografía</button>
     </nav>
 
     <!-- ================= TAB PARTIDOS ================= -->
@@ -451,6 +453,65 @@
       </section>
     </div>
 
+    <!-- ================= TAB INFOGRAFÍA ================= -->
+    <div id="tab-infografia" class="tab-content">
+      <header class="hero">
+        <div class="title-block">
+          <div class="eyebrow">Resumen visual</div>
+          <h1>Mi Infografía<br>de Pádel</h1>
+          <p class="sub">Federico Olego</p>
+          <p class="updated">Elegí los filtros y se genera sola. Sin filtros = todo el historial.</p>
+        </div>
+      </header>
+
+      <section class="filters info-filters" aria-label="Filtros de la infografía">
+        <div class="field"><label>Año</label>
+          <div class="combo" id="i-combo-anio">
+            <input type="text" class="combo-input" readonly placeholder="Todos" aria-label="Año">
+            <div class="combo-panel"><ul class="combo-list"></ul></div>
+          </div>
+        </div>
+        <div class="field"><label>Mes</label>
+          <div class="combo" id="i-combo-mes">
+            <input type="text" class="combo-input" readonly placeholder="Todos" aria-label="Mes">
+            <div class="combo-panel"><ul class="combo-list"></ul></div>
+          </div>
+        </div>
+        <div class="field"><label>Formato</label>
+          <div class="combo" id="i-combo-formato">
+            <input type="text" class="combo-input" readonly placeholder="Todos" aria-label="Formato">
+            <div class="combo-panel"><ul class="combo-list"></ul></div>
+          </div>
+        </div>
+        <div class="field"><label>Cancha</label>
+          <div class="combo" id="i-combo-cancha">
+            <input type="text" class="combo-input" readonly placeholder="Todas" aria-label="Cancha">
+            <div class="combo-panel"><ul class="combo-list"></ul></div>
+          </div>
+        </div>
+        <div class="field"><label>Compañero</label>
+          <div class="combo" id="i-combo-companiero" data-search="1">
+            <input type="text" class="combo-input" readonly placeholder="Todos" aria-label="Compañero">
+            <div class="combo-panel">
+              <input type="text" class="combo-search" placeholder="Buscar…" aria-label="Buscar">
+              <ul class="combo-list"></ul>
+            </div>
+          </div>
+        </div>
+        <button class="reset" id="i-reset">Limpiar filtros</button>
+      </section>
+
+      <div class="info-actions">
+        <span class="info-status" id="info-status"></span>
+        <div class="info-actions-btns">
+          <button type="button" class="info-btn" id="info-share" title="Compartir las imágenes (en el celu abre el menú de compartir)">📤 Compartir</button>
+          <button type="button" class="info-btn primary" id="info-dl-all">⬇️ Descargar todas</button>
+        </div>
+      </div>
+
+      <div id="info-pages" class="info-pages"></div>
+    </div>
+
     <footer>
       <span><code>Estadisticas de Padel</code></span>
       <span><code>Federico Olego</code></span>
@@ -477,6 +538,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
   <script src="js/partidos.js?v=4"></script>
   <script src="js/torneos.js?v=7"></script>
+  <script src="js/infografia.js?v=1"></script>
   <script src="js/admin.js?v=3"></script>
   <script>
     // ================= Tabs switcher =================
@@ -499,6 +561,9 @@
         // Lazy init de la tab correspondiente
         if (name === "partidos" && typeof window.initPartidos === "function") window.initPartidos();
         if (name === "torneos" && typeof window.initTorneos === "function") window.initTorneos();
+        if (name === "infografia" && typeof window.initInfografia === "function") window.initInfografia();
+        // El botón de WhatsApp no aplica a la infografía (tiene su propio compartir)
+        if (fab) fab.style.display = name === "infografia" ? "none" : "";
 
         // Trigger resize por si Chart.js no midió bien mientras estaba oculto
         setTimeout(() => window.dispatchEvent(new Event("resize")), 30);

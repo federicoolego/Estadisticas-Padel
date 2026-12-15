@@ -54,6 +54,11 @@ Estadisticas-Padel/
 - Botón flotante para **compartir estadísticas por WhatsApp** con imagen PNG generada en el navegador (siempre en tema oscuro).
 - Botón ☀️/🌙 en la barra superior para cambiar entre tema oscuro y claro.
 
+## 🖼️ Tab Infografía
+
+Filtros **Año, Mes, Formato, Cancha y Compañero** (multi-selección, vacíos = todo el historial) y genera sola 3 imágenes PNG: **Resumen** (efectividad, rachas, forma reciente, evolución mensual, torneos), **Desglose** (por año, formato, cancha, día, compañeros y rivales) e **Historial** (mapa de todos los partidos + tabla de torneos con sus etapas). Verde = ganado, rojo = perdido, dorado/plata = campeón/subcampeón. Se descargan de a una o todas juntas, o se comparten desde el celu. Todo en `js/infografia.js` + `css/infografia.css`.
+Los torneos respetan los filtros: Formato los incluye solo si está vacío o contiene TORNEO, y Cancha usa la cancha de los partidos de ese torneo (cruce por fecha y compañero).
+
 ## ✨ Vista interactiva
 
 Botón **✨ Vista interactiva** arriba a la derecha en `index.html` → abre `interactivo.html`; desde ahí, **📊 Vista clásica** vuelve al dashboard original. Comparten login, entorno (Local/Producción) y fuente de datos (`js/env.js`), así que no hay que volver a iniciar sesión. La vista clásica no cambió.
