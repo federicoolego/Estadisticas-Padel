@@ -1,6 +1,6 @@
 // ===== Infografía =====
 // Genera 3 imágenes PNG (Resumen · Desglose · Historial) con todos los partidos y torneos
-// que cumplan los filtros elegidos (Año, Mes, Formato, Cancha, Compañero). Sin filtros = todo el historial.
+// que cumplan los filtros elegidos (Año, Mes, Formato, Cancha, Compañero, Rival). Sin filtros = todo el historial.
 // Todo se dibuja en <canvas> (sin librerías) y siempre en tema oscuro, igual que las imágenes de WhatsApp.
 (function () {
   "use strict";
@@ -29,7 +29,7 @@
   let P = [];            // partidos
   let T = [];            // torneos
   let tournamentMatches = new Map(); // fecha -> partidos de formato TORNEO
-  const filters = { anio: [], mes: [], formato: [], cancha: [], companiero: [] };
+  const filters = { anio: [], mes: [], formato: [], cancha: [], companiero: [], rival: [] };
   const combos = {};
   let pagesOut = [];     // [{name, canvas}]
   let renderToken = 0;
@@ -77,9 +77,11 @@
     const f = filters;
     const ps = P.filter(m =>
       inF(f.anio, String(m.anio)) && inF(f.mes, String(m.mes)) &&
-      inF(f.formato, m.formato) && inF(f.cancha, m.cancha) && inF(f.companiero, m.companiero));
+      inF(f.formato, m.formato) && inF(f.cancha, m.cancha) && inF(f.companiero, m.companiero) &&
+      (!f.rival.length || splitRivals(m.rivales).some(r => f.rival.includes(r))));
     // Los torneos solo entran si el filtro Formato está vacío o incluye TORNEO
-    const incluyeTorneos = !f.formato.length || f.formato.includes("TORNEO");
+    // y no hay filtro Rival (los torneos no registran rivales)
+    const incluyeTorneos = (!f.formato.length || f.formato.includes("TORNEO")) && !f.rival.length;
     const ts = !incluyeTorneos ? [] : T.filter(t =>
       inF(f.anio, String(t.anio)) && inF(f.mes, String(t.mes)) && inF(f.companiero, t.companiero) &&
       (!f.cancha.length || torneoCanchas(t).some(c => f.cancha.includes(c))));
@@ -241,6 +243,7 @@
     if (filters.formato.length) out.push("Formato: " + sum(filters.formato, v => v, "", "formatos"));
     if (filters.cancha.length) out.push("Cancha: " + sum(filters.cancha, v => v, "", "canchas"));
     if (filters.companiero.length) out.push("Compañero: " + sum(filters.companiero, v => v, "", "compañeros"));
+    if (filters.rival.length) out.push("Rival: " + sum(filters.rival, v => v, "", "rivales"));
     return out;
   }
 
@@ -899,6 +902,9 @@
     // compañeros: de partidos y de torneos
     const comps = [...new Set([...P, ...T].map(x => x.companiero).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
     setupCombo("i-combo-companiero", comps.map(v => [v, v]), "companiero", "Todos");
+    // rivales: personas individuales (cada partido tiene 2 rivales separados por " - ")
+    const rivs = [...new Set(P.flatMap(m => splitRivals(m.rivales)))].sort((a, b) => a.localeCompare(b, "es"));
+    setupCombo("i-combo-rival", rivs.map(v => [v, v]), "rival", "Todos");
   }
 
   function bind() {

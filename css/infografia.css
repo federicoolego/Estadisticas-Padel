@@ -1,6 +1,6 @@
 /* ---- Pestaña Infografía ---- */
 @media (min-width: 1001px) {
-  .filters.info-filters { grid-template-columns: repeat(6, 1fr); }
+  .filters.info-filters { grid-template-columns: repeat(7, 1fr); }
 }
 
 .info-actions {
