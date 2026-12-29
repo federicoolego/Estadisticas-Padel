@@ -1,6 +1,6 @@
 // ===== Etiquetas de los gráficos de barras (Partidos y Torneos) =====
 // Dentro de cada tramo: su cantidad (PG / PP, o campeón / sub / tercero / sin podio).
-// Arriba de cada barra: el total y, debajo, el porcentaje (efectividad o % podios).
+// Arriba de cada barra: el porcentaje (efectividad o % podios) y, debajo, el total.
 (function () {
   "use strict";
 
@@ -52,16 +52,16 @@
 
         ctx.textBaseline = "alphabetic";
         let y = top - 5;
-        if (line) {
-          const p = line.data[idx];
-          ctx.font = `600 10px ${FONT}`;
-          ctx.fillStyle = p >= 50 ? (claro ? "#15803d" : "#4ade80") : (claro ? "#b91c1c" : "#f87171");
-          ctx.fillText(Math.round(p) + "%", x, y);
-          y -= 13;
-        }
         ctx.font = `700 12px ${FONT}`;
         ctx.fillStyle = claro ? "#1b2230" : "#e6edf3";
         ctx.fillText(total, x, y);
+        if (line) {
+          const p = line.data[idx];
+          y -= 13;
+          ctx.font = `600 10px ${FONT}`;
+          ctx.fillStyle = p >= 50 ? (claro ? "#15803d" : "#4ade80") : (claro ? "#b91c1c" : "#f87171");
+          ctx.fillText(Math.round(p) + "%", x, y);
+        }
       });
       ctx.restore();
     }

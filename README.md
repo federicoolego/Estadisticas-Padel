@@ -39,7 +39,7 @@ Estadisticas-Padel/
 
 - **KPIs**: partidos jugados, ganados, perdidos, diferencia, efectividad, mejor y peor racha, racha actual.
 - **Gráficos** (Chart.js): partidos y efectividad por año, por mes, por formato y por cancha; top 5 compañeros y top 5 rivales por cantidad de partidos.
-- **Etiquetas** (`js/chart-labels.js`): PG y PP dentro de cada barra; arriba, el total y la efectividad. Con muchas barras el gráfico se desplaza en horizontal.
+- **Etiquetas** (`js/chart-labels.js`): PG y PP dentro de cada barra; arriba, la efectividad y debajo el total. Con muchas barras el gráfico se desplaza en horizontal.
 - **Filtros**: Año, Mes, Formato, Cancha, Compañero, Rival y Resultado. Todo se recalcula al instante.
 - **Tabla** con el detalle completo de partidos.
 

@@ -488,8 +488,8 @@
         if (hw >= 13) text(ctx, String(m.pg), bx + bw / 2, bottom - hw / 2 + 5, f, C.winD, "center");
         if (hl >= 13) text(ctx, String(m.pp), bx + bw / 2, bottom - hw - hl / 2 + 5, f, C.lossD, "center");
         const e = m.pg / m.n;
-        text(ctx, pct(e), bx + bw / 2, bottom - hw - hl - 8, `700 ${fsz}px ${F_BODY}`, effColor(e), "center");
-        text(ctx, String(m.n), bx + bw / 2, bottom - hw - hl - 27, `700 ${fsz + 3}px ${F_BODY}`, C.text, "center");
+        text(ctx, pct(e), bx + bw / 2, bottom - hw - hl - 27, `700 ${fsz}px ${F_BODY}`, effColor(e), "center");
+        text(ctx, String(m.n), bx + bw / 2, bottom - hw - hl - 8, `700 ${fsz + 3}px ${F_BODY}`, C.text, "center");
       } else {
         text(ctx, "–", bx + bw / 2, bottom - 6, `500 14px ${F_BODY}`, C.muted, "center");
       }
