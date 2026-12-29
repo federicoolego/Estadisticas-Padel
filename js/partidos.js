@@ -651,13 +651,15 @@ function renderCharts(data) {
       return pj ? +((groups[k].pg / pj) * 100).toFixed(1) : 0;
     });
     destroyChart(chartKey);
+    BAR_LABELS.ajustarAncho(el(canvasId), keys.length, opts.order === "cronologico");
     charts[chartKey] = new Chart(el(canvasId), {
+      plugins: [BAR_LABELS.plugin],
       data: {
         labels,
         datasets: [
-          { type: "bar", label: "Ganados", data: keys.map(k => groups[k].pg),
+          { type: "bar", label: "Ganados", data: keys.map(k => groups[k].pg || null), minBarLength: 13,
             backgroundColor: WIN, stack: "s", yAxisID: "y", order: 2 },
-          { type: "bar", label: "Perdidos", data: keys.map(k => groups[k].pp),
+          { type: "bar", label: "Perdidos", data: keys.map(k => groups[k].pp || null), minBarLength: 13,
             backgroundColor: LOSS, stack: "s", yAxisID: "y", order: 2 },
           { type: "line", label: "Efectividad %", data: eff,
             borderColor: WIN_DARK, backgroundColor: WIN_DARK,
@@ -666,7 +668,7 @@ function renderCharts(data) {
             yAxisID: "y1", order: 1 }
         ]
       },
-      options: baseOpts({
+      options: BAR_LABELS.separarLinea(baseOpts({
         plugins: {
           legend: { labels: { boxWidth: 12, padding: 14 } },
           tooltip: { callbacks: {
@@ -688,7 +690,7 @@ function renderCharts(data) {
                 grid: { drawOnChartArea: false }, ticks: { color: WIN_DARK, callback: v => v + "%" },
                 title: { display: true, text: "Efectividad", color: WIN_DARK } }
         }
-      })
+      }))
     });
   };
 
@@ -733,12 +735,13 @@ function topRanking(key, canvasId, chartKey) {
 
   destroyChart(chartKey);
   charts[chartKey] = new Chart(el(canvasId), {
+    plugins: [BAR_LABELS.plugin],
     data: {
       labels: rows.map(r => r.name),
       datasets: [
-        { type: "bar", label: "Ganados", data: rows.map(r => r.pg),
+        { type: "bar", label: "Ganados", data: rows.map(r => r.pg || null), minBarLength: 13,
           backgroundColor: WIN, stack: "s", yAxisID: "y", order: 2 },
-        { type: "bar", label: "Perdidos", data: rows.map(r => r.pp),
+        { type: "bar", label: "Perdidos", data: rows.map(r => r.pp || null), minBarLength: 13,
           backgroundColor: LOSS, stack: "s", yAxisID: "y", order: 2 },
         { type: "line", label: "Efectividad %", data: eff,
           borderColor: WIN_DARK, backgroundColor: WIN_DARK,
@@ -747,7 +750,7 @@ function topRanking(key, canvasId, chartKey) {
           yAxisID: "y1", order: 1 }
       ]
     },
-    options: baseOpts({
+    options: BAR_LABELS.separarLinea(baseOpts({
       plugins: {
         legend: { labels: { boxWidth: 12, padding: 14 } },
         tooltip: { callbacks: {
@@ -769,7 +772,7 @@ function topRanking(key, canvasId, chartKey) {
               grid: { drawOnChartArea: false }, ticks: { color: WIN_DARK, callback: v => v + "%" },
               title: { display: true, text: "Efectividad", color: WIN_DARK } }
       }
-    })
+    }))
   });
 }
 

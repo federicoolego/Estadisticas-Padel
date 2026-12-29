@@ -39,6 +39,7 @@ Estadisticas-Padel/
 
 - **KPIs**: partidos jugados, ganados, perdidos, diferencia, efectividad, mejor y peor racha, racha actual.
 - **Gráficos** (Chart.js): partidos y efectividad por año, por mes, por formato y por cancha; top 5 compañeros y top 5 rivales por cantidad de partidos.
+- **Etiquetas** (`js/chart-labels.js`): PG y PP dentro de cada barra; arriba, el total y la efectividad. Con muchas barras el gráfico se desplaza en horizontal.
 - **Filtros**: Año, Mes, Formato, Cancha, Compañero, Rival y Resultado. Todo se recalcula al instante.
 - **Tabla** con el detalle completo de partidos.
 
@@ -56,7 +57,7 @@ Estadisticas-Padel/
 
 ## 🖼️ Tab Infografía
 
-Filtros **Año, Mes, Formato, Cancha y Compañero** (multi-selección, vacíos = todo el historial) y genera sola 3 imágenes PNG: **Resumen** (efectividad, rachas, forma reciente, evolución mensual, torneos), **Desglose** (por año, formato, cancha, día, compañeros y rivales) e **Historial** (mapa de todos los partidos + tabla de torneos con sus etapas). Verde = ganado, rojo = perdido, dorado/plata = campeón/subcampeón. Se descargan de a una o todas juntas, o se comparten desde el celu. Todo en `js/infografia.js` + `css/infografia.css`.
+Filtros **Año, Mes, Formato, Cancha y Compañero** (multi-selección, vacíos = todo el historial) y genera sola 3 imágenes PNG: **Resumen** (efectividad, rachas, forma reciente, evolución mensual, torneos), **Desglose** (por año, formato, cancha, día, compañeros y rivales) e **Historial** (mapa de todos los partidos + tabla de torneos con sus etapas). Verde = ganado, rojo = perdido, dorado/plata = campeón/subcampeón. Se descargan de a una o todas juntas. Cada una tiene su botón de WhatsApp, y **📤 Compartir** pregunta si mandar una sola imagen con las tres o tres imágenes separadas. Todo en `js/infografia.js` + `css/infografia.css`.
 Los torneos respetan los filtros: Formato los incluye solo si está vacío o contiene TORNEO, y Cancha usa la cancha de los partidos de ese torneo (cruce por fecha y compañero).
 
 ## ✨ Vista interactiva

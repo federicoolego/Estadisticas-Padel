@@ -393,8 +393,11 @@ header.hero {
   border-radius: 50%;
   background: var(--accent);
 }
-.chart-box { position: relative; height: 260px; }
-.chart-box.tall { height: 340px; }
+.chart-box { position: relative; height: 340px; }
+.chart-box.tall { height: 370px; }
+.grid > .card { min-width: 0; }
+.chart-inner { position: relative; height: 100%; }
+.chart-box.scroll-x { overflow-x: auto; overflow-y: hidden; }
 
 .empty {
   text-align: center;
@@ -492,7 +495,7 @@ footer {
   .filters { grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; }
   .filters .reset { grid-column: span 2; justify-self: stretch; text-align: center; }
   .card { padding: 16px 14px; }
-  .chart-box, .chart-box.tall { height: 300px; }
+  .chart-box, .chart-box.tall { height: 340px; }
 }
 @media (max-width: 400px) {
   .kpis { grid-template-columns: 1fr; }

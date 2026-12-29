@@ -33,3 +33,26 @@
   font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted);
 }
 .info-canvas { display: block; width: 100%; height: auto; border-radius: 10px; }
+
+/* Compartir una imagen */
+.info-page-btns { display: flex; gap: 8px; white-space: nowrap; }
+.info-btn.info-wa { display: inline-flex; align-items: center; justify-content: center; padding: 7px 10px; color: #25d366; }
+.info-btn.info-wa:hover:not(:disabled) { border-color: #25d366; color: #25d366; }
+
+/* Diálogo "¿Cómo querés compartir?" */
+.info-dialog {
+  margin: auto; width: min(360px, calc(100vw - 32px)); padding: 20px;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 14px;
+}
+.info-dialog::backdrop { background: rgba(0, 0, 0, .65); }
+.info-dialog h3 { font-size: 15px; margin: 0 0 14px; }
+.info-choice {
+  display: block; width: 100%; text-align: left; margin-bottom: 10px; padding: 12px 14px;
+  background: var(--panel-2); color: var(--text); cursor: pointer;
+  border: 1px solid var(--border); border-radius: 10px; font: inherit;
+}
+.info-choice:hover, .info-choice:focus-visible { border-color: var(--accent); }
+.info-choice b { display: block; font-size: 14px; margin-bottom: 3px; }
+.info-choice span { font-size: 12px; color: var(--muted); }
+.info-dialog-cancel { display: block; margin-left: auto; }

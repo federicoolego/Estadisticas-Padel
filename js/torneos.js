@@ -382,17 +382,19 @@
         return tot ? +((pod / tot) * 100).toFixed(1) : 0;
       });
       destroyChart(chartKey);
+      BAR_LABELS.ajustarAncho(el(canvasId), keys.length, opts.order === "cronologico");
       charts[chartKey] = new Chart(el(canvasId), {
+        plugins: [BAR_LABELS.plugin],
         data: {
           labels,
           datasets: [
-            { type: "bar", label: "🥇 Campeón", data: keys.map(k => groups[k].camp),
+            { type: "bar", label: "🥇 Campeón", data: keys.map(k => groups[k].camp || null), minBarLength: 13,
               backgroundColor: GOLD, stack: "s", yAxisID: "y", order: 2 },
-            { type: "bar", label: "🥈 Subcampeón", data: keys.map(k => groups[k].sub),
+            { type: "bar", label: "🥈 Subcampeón", data: keys.map(k => groups[k].sub || null), minBarLength: 13,
               backgroundColor: SILVER, stack: "s", yAxisID: "y", order: 2 },
-            { type: "bar", label: "🥉 Tercero", data: keys.map(k => groups[k].ter),
+            { type: "bar", label: "🥉 Tercero", data: keys.map(k => groups[k].ter || null), minBarLength: 13,
               backgroundColor: BRONZE, stack: "s", yAxisID: "y", order: 2 },
-            { type: "bar", label: "Sin podio", data: keys.map(k => groups[k].sinPodio),
+            { type: "bar", label: "Sin podio", data: keys.map(k => groups[k].sinPodio || null), minBarLength: 13,
               backgroundColor: "#475569", stack: "s", yAxisID: "y", order: 2 },
             { type: "line", label: "% Podios", data: effPodio,
               borderColor: WIN_DARK, backgroundColor: WIN_DARK,
@@ -401,7 +403,7 @@
               yAxisID: "y1", order: 1 }
           ]
         },
-        options: baseOpts({
+        options: BAR_LABELS.separarLinea(baseOpts({
           plugins: {
             legend: { labels: { boxWidth: 12, padding: 14 } },
             tooltip: {
@@ -429,7 +431,7 @@
               title: { display: true, text: "% Podios", color: WIN_DARK }
             }
           }
-        })
+        }))
       });
     };
 
@@ -814,16 +816,17 @@
 
     destroyChart("t-comp");
     charts["t-comp"] = new Chart(el("t-chart-comp"), {
+      plugins: [BAR_LABELS.plugin],
       data: {
         labels: rows.map(r => r.name),
         datasets: [
-          { type: "bar", label: "🥇 Campeón", data: rows.map(r => r.camp),
+          { type: "bar", label: "🥇 Campeón", data: rows.map(r => r.camp || null), minBarLength: 13,
             backgroundColor: GOLD, stack: "s", yAxisID: "y", order: 2 },
-          { type: "bar", label: "🥈 Subcampeón", data: rows.map(r => r.sub),
+          { type: "bar", label: "🥈 Subcampeón", data: rows.map(r => r.sub || null), minBarLength: 13,
             backgroundColor: SILVER, stack: "s", yAxisID: "y", order: 2 },
-          { type: "bar", label: "🥉 Tercero", data: rows.map(r => r.ter),
+          { type: "bar", label: "🥉 Tercero", data: rows.map(r => r.ter || null), minBarLength: 13,
             backgroundColor: BRONZE, stack: "s", yAxisID: "y", order: 2 },
-          { type: "bar", label: "Sin podio", data: rows.map(r => r.sinPodio),
+          { type: "bar", label: "Sin podio", data: rows.map(r => r.sinPodio || null), minBarLength: 13,
             backgroundColor: "#475569", stack: "s", yAxisID: "y", order: 2 },
           { type: "line", label: "% Podios", data: eff,
             borderColor: WIN_DARK, backgroundColor: WIN_DARK,
@@ -832,7 +835,7 @@
             yAxisID: "y1", order: 1 }
         ]
       },
-      options: baseOpts({
+      options: BAR_LABELS.separarLinea(baseOpts({
         plugins: {
           legend: { labels: { boxWidth: 12, padding: 14 } },
           tooltip: {
@@ -857,7 +860,7 @@
             title: { display: true, text: "% Podios", color: WIN_DARK }
           }
         }
-      })
+      }))
     });
   }
 
@@ -878,6 +881,7 @@
     destroyChart("t-inst");
     charts["t-inst"] = new Chart(el("t-chart-instancia"), {
       type: "bar",
+      plugins: [BAR_LABELS.plugin],
       data: {
         labels,
         datasets: [{
@@ -892,7 +896,7 @@
         scales: {
           x: { grid: { color: GRID }, ticks: { color: TICK } },
           y: {
-            beginAtZero: true, grid: { color: GRID },
+            beginAtZero: true, grace: "12%", grid: { color: GRID },
             ticks: { color: TICK, precision: 0 },
             title: { display: true, text: "Torneos", color: TICK }
           }

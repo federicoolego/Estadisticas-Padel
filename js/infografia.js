@@ -25,6 +25,8 @@
 
   const W = 1080, PAD = 56, IW = W - PAD * 2, DPR = 2;
 
+  const WA_ICON = '<svg viewBox="0 0 32 32" width="17" height="17" aria-hidden="true"> <path fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 27l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.6-3.5-1.6-5.5C5.8 9.4 10.4 4.8 16 4.8S26.2 9.4 26.2 15 21.6 24.8 16 24.8zm5.6-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z" /> </svg>';
+
   // ---------- Estado ----------
   let P = [];            // partidos
   let T = [];            // torneos
@@ -451,14 +453,14 @@
   function monthlyChart(ctx, y, months) {
     const h = 372;
     panel(ctx, PAD, y, IW, h);
-    cardTitle(ctx, PAD + 24, y + 38, "EVOLUCIÓN MENSUAL · GANADOS Y PERDIDOS");
+    cardTitle(ctx, PAD + 24, y + 38, "EVOLUCIÓN MENSUAL · TOTAL, GANADOS Y PERDIDOS");
     const lw = legendWidth(ctx, ["Ganados", "Perdidos"]);
     let lx = PAD + IW - 24 - lw;
     lx = legendDot(ctx, lx, y + 38, C.win, "Ganados");
     legendDot(ctx, lx, y + 38, C.loss, "Perdidos");
 
     const top = y + 70, bottom = y + h - 62;
-    const plotH = bottom - top - 28;
+    const plotH = bottom - top - 46;
     const maxN = Math.max(...months.map(m => m.n), 1);
     const left = PAD + 24 + 34, right = PAD + IW - 24;
 
@@ -472,6 +474,7 @@
 
     const slot = (right - left) / months.length;
     const bw = Math.min(54, slot * 0.7);
+    const fsz = slot < 36 ? 11 : 14; // con muchos meses se achica para que no se pisen
     months.forEach((m, i) => {
       const bx = left + slot * i + (slot - bw) / 2;
       const hw = plotH * m.pg / maxN, hl = plotH * m.pp / maxN;
@@ -482,10 +485,11 @@
         ctx.fillStyle = C.loss; ctx.fillRect(bx, bottom - hw - hl, bw, hl);
         ctx.restore();
         const f = `700 14px ${F_BODY}`;
-        if (hw >= 20) text(ctx, String(m.pg), bx + bw / 2, bottom - hw / 2 + 5, f, C.winD, "center");
-        if (hl >= 20) text(ctx, String(m.pp), bx + bw / 2, bottom - hw - hl / 2 + 5, f, C.lossD, "center");
+        if (hw >= 13) text(ctx, String(m.pg), bx + bw / 2, bottom - hw / 2 + 5, f, C.winD, "center");
+        if (hl >= 13) text(ctx, String(m.pp), bx + bw / 2, bottom - hw - hl / 2 + 5, f, C.lossD, "center");
         const e = m.pg / m.n;
-        text(ctx, pct(e), bx + bw / 2, bottom - hw - hl - 8, `700 14px ${F_BODY}`, effColor(e), "center");
+        text(ctx, pct(e), bx + bw / 2, bottom - hw - hl - 8, `700 ${fsz}px ${F_BODY}`, effColor(e), "center");
+        text(ctx, String(m.n), bx + bw / 2, bottom - hw - hl - 27, `700 ${fsz + 3}px ${F_BODY}`, C.text, "center");
       } else {
         text(ctx, "–", bx + bw / 2, bottom - 6, `500 14px ${F_BODY}`, C.muted, "center");
       }
@@ -767,15 +771,19 @@
       wrap.className = "info-page";
       const bar = document.createElement("div");
       bar.className = "info-page-bar";
-      bar.innerHTML = `<span class="info-page-title"></span><button type="button" class="info-btn" data-i="${i}">⬇️ Descargar PNG</button>`;
+      bar.innerHTML = `<span class="info-page-title"></span><span class="info-page-btns">
+        <button type="button" class="info-btn info-wa" data-share="${i}" title="Compartir esta imagen por WhatsApp" aria-label="Compartir esta imagen por WhatsApp">${WA_ICON}</button>
+        <button type="button" class="info-btn" data-i="${i}">⬇️ Descargar PNG</button></span>`;
       bar.querySelector(".info-page-title").textContent = p.title;
       wrap.appendChild(bar);
       p.canvas.className = "info-canvas";
       wrap.appendChild(p.canvas);
       box.appendChild(wrap);
     });
-    box.querySelectorAll(".info-btn").forEach(b =>
+    box.querySelectorAll("[data-i]").forEach(b =>
       b.addEventListener("click", () => download(+b.dataset.i)));
+    box.querySelectorAll("[data-share]").forEach(b =>
+      b.addEventListener("click", () => shareOne(+b.dataset.share)));
 
     const hasFiles = pagesOut.length > 0 && M.pj + M.tj > 0;
     $("info-dl-all").disabled = !hasFiles;
@@ -793,10 +801,13 @@
   const fileName = (i) => `padel-infografia-${i + 1}-${pagesOut[i].name}.png`;
 
   async function download(i) {
-    const blob = await toBlob(pagesOut[i].canvas);
+    saveBlob(await toBlob(pagesOut[i].canvas), fileName(i));
+  }
+
+  function saveBlob(blob, name) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = fileName(i);
+    a.href = url; a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
@@ -808,16 +819,83 @@
     }
   }
 
-  async function shareAll() {
-    const files = [];
-    for (let i = 0; i < pagesOut.length; i++) {
-      files.push(new File([await toBlob(pagesOut[i].canvas)], fileName(i), { type: "image/png" }));
-    }
+  const toFile = async (cv, name) => new File([await toBlob(cv)], name, { type: "image/png" });
+  const SHARE_TEXT = "Mi infografía de pádel 🎾";
+
+  // Menú de compartir del celu. Si el navegador no puede compartir archivos, se descargan.
+  // waLink: además abre WhatsApp con el texto, para adjuntar la imagen descargada.
+  async function shareFiles(files, waLink) {
     if (navigator.canShare && navigator.canShare({ files })) {
-      try { await navigator.share({ files, text: "Mi infografía de pádel 🎾" }); } catch (e) { if (!e || e.name !== "AbortError") console.error(e); }
-    } else {
-      await downloadAll();
+      try { await navigator.share({ files, text: SHARE_TEXT }); return; }
+      catch (e) {
+        if (e && e.name === "AbortError") return; // canceló el usuario
+        console.error(e);
+      }
     }
+    for (const f of files) {
+      saveBlob(f, f.name);
+      await new Promise(r => setTimeout(r, 350));
+    }
+    if (waLink) window.open("https://wa.me/?text=" + encodeURIComponent(SHARE_TEXT), "_blank");
+  }
+
+  async function shareOne(i) {
+    await shareFiles([await toFile(pagesOut[i].canvas, fileName(i))], true);
+  }
+
+  async function shareSeparate() {
+    const files = [];
+    for (let i = 0; i < pagesOut.length; i++) files.push(await toFile(pagesOut[i].canvas, fileName(i)));
+    await shareFiles(files);
+  }
+
+  // Une las páginas en una sola imagen, una al lado de la otra.
+  function combinedCanvas() {
+    const gap = 24 * DPR;
+    const cvs = pagesOut.map(p => p.canvas);
+    const w = cvs.reduce((s, c) => s + c.width, 0) + gap * (cvs.length - 1);
+    const h = Math.max(...cvs.map(c => c.height));
+    // Los celulares no permiten canvas de más de ~16 megapíxeles
+    const scale = Math.min(1, Math.sqrt(16e6 / (w * h)));
+    const out = document.createElement("canvas");
+    out.width = Math.floor(w * scale); out.height = Math.floor(h * scale);
+    const ctx = out.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.fillStyle = C.bg2; ctx.fillRect(0, 0, w, h);
+    let x = 0;
+    cvs.forEach(c => { ctx.drawImage(c, x, 0); x += c.width + gap; });
+    return out;
+  }
+
+  async function shareCombined() {
+    await shareFiles([await toFile(combinedCanvas(), "padel-infografia-completa.png")], true);
+  }
+
+  // Pregunta cómo compartir: todo en una imagen o las 3 por separado.
+  function askShare() {
+    if (pagesOut.length < 2) { shareSeparate(); return; }
+    let dlg = $("info-share-dialog");
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.id = "info-share-dialog";
+      dlg.className = "info-dialog";
+      dlg.setAttribute("aria-labelledby", "info-share-title");
+      dlg.innerHTML = `
+        <h3 id="info-share-title">¿Cómo querés compartir?</h3>
+        <button type="button" class="info-choice" data-mode="one"><b>🖼️ Una sola imagen</b><span>Las 3 imágenes juntas en un solo archivo</span></button>
+        <button type="button" class="info-choice" data-mode="many"><b>🗂️ 3 imágenes separadas</b><span>Resumen, Desglose e Historial, como hasta ahora</span></button>
+        <button type="button" class="info-btn info-dialog-cancel">Cancelar</button>`;
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", e => {
+        if (e.target === dlg) return dlg.close(); // click afuera
+        const choice = e.target.closest("[data-mode]");
+        if (choice) {
+          dlg.close();
+          if (choice.dataset.mode === "one") shareCombined(); else shareSeparate();
+        } else if (e.target.closest(".info-dialog-cancel")) dlg.close();
+      });
+    }
+    dlg.showModal();
   }
 
   // ====================================================================
@@ -922,7 +1000,7 @@
     });
     $("info-dl-all").addEventListener("click", downloadAll);
     const share = $("info-share");
-    if (share) share.addEventListener("click", shareAll);
+    if (share) share.addEventListener("click", askShare);
     document.addEventListener("themechange", () => { /* la infografía es siempre oscura */ });
   }
 
