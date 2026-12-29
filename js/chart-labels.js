@@ -1,6 +1,6 @@
 // ===== Etiquetas de los gráficos de barras (Partidos y Torneos) =====
 // Dentro de cada tramo: su cantidad (PG / PP, o campeón / sub / tercero / sin podio).
-// Arriba de cada barra: el porcentaje (efectividad o % podios) y, debajo, el total.
+// Arriba de cada barra: el total. Arriba de cada punto de la línea: el porcentaje (efectividad o % podios).
 (function () {
   "use strict";
 
@@ -24,7 +24,7 @@
       const sets = chart.data.datasets;
       const typeOf = d => d.type || chart.config.type;
       const bars = sets.map((d, i) => ({ d, i })).filter(x => typeOf(x.d) === "bar");
-      const line = sets.find(d => typeOf(d) === "line");
+      const lineIdx = sets.findIndex(d => typeOf(d) === "line");
       const ctx = chart.ctx;
       const claro = esClaro();
       ctx.save();
@@ -51,18 +51,28 @@
         if (x === null || top === Infinity) return;
 
         ctx.textBaseline = "alphabetic";
-        let y = top - 5;
         ctx.font = `700 12px ${FONT}`;
         ctx.fillStyle = claro ? "#1b2230" : "#e6edf3";
-        ctx.fillText(total, x, y);
-        if (line) {
-          const p = line.data[idx];
-          y -= 13;
-          ctx.font = `600 10px ${FONT}`;
-          ctx.fillStyle = p >= 50 ? (claro ? "#15803d" : "#4ade80") : (claro ? "#b91c1c" : "#f87171");
-          ctx.fillText(Math.round(p) + "%", x, y);
-        }
+        ctx.fillText(total, x, top - 5);
       });
+
+      // Porcentaje arriba de cada punto de la línea (si está visible en la leyenda)
+      if (lineIdx >= 0 && chart.isDatasetVisible(lineIdx)) {
+        const puntos = chart.getDatasetMeta(lineIdx).data;
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `700 11px ${FONT}`;
+        ctx.lineWidth = 3;
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = claro ? "#ffffff" : "#161b22"; // halo: la línea no tacha el número
+        sets[lineIdx].data.forEach((p, idx) => {
+          const el = puntos[idx];
+          if (!el || p == null) return;
+          const txt = Math.round(p) + "%";
+          ctx.fillStyle = p >= 50 ? (claro ? "#15803d" : "#4ade80") : (claro ? "#b91c1c" : "#f87171");
+          ctx.strokeText(txt, el.x, el.y - 9);
+          ctx.fillText(txt, el.x, el.y - 9);
+        });
+      }
       ctx.restore();
     }
   };
@@ -77,7 +87,7 @@
     });
     y.grid = Object.assign({}, y.grid);
     y1.min = -130;
-    y1.max = 108;
+    y1.max = 120; // aire para la etiqueta del punto al 100%
     delete y1.beginAtZero;
     y1.afterBuildTicks = s => { s.ticks = [0, 25, 50, 75, 100].map(value => ({ value })); };
     return options;

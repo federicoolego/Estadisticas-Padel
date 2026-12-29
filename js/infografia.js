@@ -23,6 +23,7 @@
   const F_NUM = "'Barlow Condensed', 'Arial Narrow', sans-serif";
   const F_BODY = "Inter, system-ui, -apple-system, sans-serif";
 
+  const LINEA_EFF = "#15803d";
   const W = 1080, PAD = 56, IW = W - PAD * 2, DPR = 2;
 
   const WA_ICON = '<svg viewBox="0 0 32 32" width="17" height="17" aria-hidden="true"> <path fill="currentColor" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 27l6.2-1.6c1.7 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-3.7 1 1-3.6-.2-.4c-1-1.6-1.6-3.5-1.6-5.5C5.8 9.4 10.4 4.8 16 4.8S26.2 9.4 26.2 15 21.6 24.8 16 24.8zm5.6-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z" /> </svg>';
@@ -451,16 +452,21 @@
   }
 
   function monthlyChart(ctx, y, months) {
-    const h = 372;
+    const h = 460;
     panel(ctx, PAD, y, IW, h);
-    cardTitle(ctx, PAD + 24, y + 38, "EVOLUCIÓN MENSUAL · TOTAL, GANADOS Y PERDIDOS");
-    const lw = legendWidth(ctx, ["Ganados", "Perdidos"]);
+    cardTitle(ctx, PAD + 24, y + 38, "EVOLUCIÓN MENSUAL · PARTIDOS Y EFECTIVIDAD");
+    const lw = legendWidth(ctx, ["Ganados", "Perdidos", "Efectividad"]);
     let lx = PAD + IW - 24 - lw;
     lx = legendDot(ctx, lx, y + 38, C.win, "Ganados");
-    legendDot(ctx, lx, y + 38, C.loss, "Perdidos");
+    lx = legendDot(ctx, lx, y + 38, C.loss, "Perdidos");
+    legendDot(ctx, lx, y + 38, LINEA_EFF, "Efectividad");
 
-    const top = y + 70, bottom = y + h - 62;
-    const plotH = bottom - top - 46;
+    // Barras abajo y línea de efectividad arriba, para que no se pisen las etiquetas
+    const bottom = y + h - 62;
+    const plotH = 140;                    // alto de la barra más alta
+    const effTop = y + 96;                // 100%
+    const effBottom = bottom - plotH - 34; // 0%
+    const puntos = [];
     const maxN = Math.max(...months.map(m => m.n), 1);
     const left = PAD + 24 + 34, right = PAD + IW - 24;
 
@@ -487,16 +493,55 @@
         const f = `700 14px ${F_BODY}`;
         if (hw >= 13) text(ctx, String(m.pg), bx + bw / 2, bottom - hw / 2 + 5, f, C.winD, "center");
         if (hl >= 13) text(ctx, String(m.pp), bx + bw / 2, bottom - hw - hl / 2 + 5, f, C.lossD, "center");
-        const e = m.pg / m.n;
-        text(ctx, pct(e), bx + bw / 2, bottom - hw - hl - 27, `700 ${fsz}px ${F_BODY}`, effColor(e), "center");
         text(ctx, String(m.n), bx + bw / 2, bottom - hw - hl - 8, `700 ${fsz + 3}px ${F_BODY}`, C.text, "center");
+        const e = m.pg / m.n;
+        puntos.push({ x: bx + bw / 2, y: effBottom - (effBottom - effTop) * e, e });
       } else {
         text(ctx, "–", bx + bw / 2, bottom - 6, `500 14px ${F_BODY}`, C.muted, "center");
       }
       text(ctx, MES_AB[m.mes], bx + bw / 2, bottom + 24, `600 15px ${F_BODY}`, C.soft, "center");
       if (i === 0 || m.mes === 1) text(ctx, String(m.anio), bx + bw / 2, bottom + 44, `500 13px ${F_BODY}`, C.muted, "center");
     });
+    effLine(ctx, puntos, fsz);
     return y + h;
+  }
+
+  // Línea de efectividad: misma lógica que en Partidos / Torneos (curva suave,
+  // punto verde si >= 50% y rojo si no, porcentaje arriba de cada punto).
+  // Los meses sin partidos no tienen punto: la línea une los meses jugados.
+  function effLine(ctx, pts, fsz) {
+    if (!pts.length) return;
+    // Puntos de control con el mismo cálculo que usa Chart.js para tension 0.35
+    const ctrl = pts.map((p, i) => {
+      const a = pts[i - 1] || p, b = pts[i + 1] || p;
+      const d1 = Math.hypot(p.x - a.x, p.y - a.y), d2 = Math.hypot(b.x - p.x, b.y - p.y);
+      const sum = d1 + d2 || 1;
+      const f1 = 0.35 * d1 / sum, f2 = 0.35 * d2 / sum;
+      return {
+        prev: { x: p.x - f1 * (b.x - a.x), y: p.y - f1 * (b.y - a.y) },
+        next: { x: p.x + f2 * (b.x - a.x), y: p.y + f2 * (b.y - a.y) }
+      };
+    });
+    ctx.save();
+    ctx.strokeStyle = LINEA_EFF; ctx.lineWidth = 3; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) {
+      const c1 = ctrl[i - 1].next, c2 = ctrl[i].prev;
+      ctx.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, pts[i].x, pts[i].y);
+    }
+    ctx.stroke();
+    pts.forEach(p => {
+      ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+      ctx.fillStyle = p.e >= 0.5 ? "#15803d" : "#b91c1c"; ctx.fill();
+    });
+    ctx.font = `700 ${fsz}px ${F_BODY}`;
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.lineWidth = 4; ctx.strokeStyle = C.panel; // halo: la línea no tacha el número
+    pts.forEach(p => {
+      ctx.strokeText(pct(p.e), p.x, p.y - 11);
+      ctx.fillStyle = effColor(p.e); ctx.fillText(pct(p.e), p.x, p.y - 11);
+    });
+    ctx.restore();
   }
 
   // ====================================================================
