@@ -3946,5 +3946,29 @@
     "rivales": "Cesar Melotta - Pablo Borselli",
     "resultado": "PG",
     "dia": "Sábado"
+  },
+  {
+    "id": 330,
+    "fecha": "2026-12-28",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "EL CLASICO 2",
+    "formato": "TURNO",
+    "companiero": "German Villalba",
+    "rivales": "Cesar Melotta - Lucho Vitali",
+    "resultado": "PG",
+    "dia": "Lunes"
+  },
+  {
+    "id": 331,
+    "fecha": "2026-12-29",
+    "mes": 12,
+    "anio": 2026,
+    "cancha": "NODO",
+    "formato": "TURNO",
+    "companiero": "Fabi Serra",
+    "rivales": "Bruno Rodriguez - Lautaro Belos",
+    "resultado": "PG",
+    "dia": "Martes"
   }
 ]
